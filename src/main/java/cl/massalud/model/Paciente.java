@@ -7,10 +7,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+
 public class Paciente {
-
-
-    public class Paciente {
         private final String rut;
         private String nombreCompleto;
         private String telefono;

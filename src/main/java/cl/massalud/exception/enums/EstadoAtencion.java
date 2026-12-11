@@ -1,7 +1,9 @@
 package cl.massalud.exception.enums;
 
+import cl.massalud.exception.ReglaNegocioException;
+
 public enum EstadoAtencion {
-    GENDADA("Agendada"),
+    AGENDADA("Agendada"),
     EN_ESPERA("En espera"),
     EN_ATENCION("En atención"),
     FINALIZADA("Finalizada");
