@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.massalud.controller.FormularioAtencionController"
+            prefWidth="700.0" prefHeight="650.0">
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoPaciente"/>
+    </fx:define>
+
+    <!-- Encabezado -->
+    <top>
+        <VBox spacing="4.0" style="-fx-background-color: #1B4F72;">
+            <padding>
+                <Insets top="14.0" right="20.0" bottom="14.0" left="20.0"/>
+            </padding>
+            <Label fx:id="lblTitulo" text="Registrar Nueva Atención Médica"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label text="Complete los datos obligatorios de la atención y del paciente"
+                   style="-fx-text-fill: #D6EAF8; -fx-font-size: 12px;"/>
+        </VBox>
+    </top>
+
+    <!-- Cuerpo con scroll para asegurar visibilidad en pantallas pequeñas -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="14.0">
+                    <padding>
+                        <Insets top="16.0" right="20.0" bottom="16.0" left="20.0"/>
+                    </padding>
+
+                    <!-- SECCIÓN 1: DATOS GENERALES DE LA ATENCIÓN -->
+                    <Label text="1. Datos Generales de la Atención"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+                    <GridPane hgap="12.0" vgap="10.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150.0" prefWidth="170.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Tipo de Atención:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbTipoAtencion" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Código Atención:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCodigo" promptText="Ej: CON-1025"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Fecha:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpFecha" maxWidth="Infinity"
+                                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Hora (08:00 - 20:00):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtHora" promptText="HH:mm (ej. 09:30)"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Duración Base (min):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtDuracion" promptText="Entre 15 y 180 minutos"
+                                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                        <Label text="Profesional Asignado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtProfesional" promptText="Ej: Dra. Valentina Morales"
+                                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                        <Label text="Motivo de Consulta:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMotivo" promptText="Describa el motivo de la atención"
+                                   GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <!-- SECCIÓN 2: DATOS ESPECÍFICOS POR TIPO (RF6) -->
+                    <Label text="2. Datos Propios según Tipo de Atención"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+
+                    <HBox spacing="12.0">
+                        <!-- Consulta Médica -->
+                        <VBox fx:id="panelConsulta" spacing="8.0" HBox.hgrow="ALWAYS"
+                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                            <Label text="Consulta Médica" style="-fx-font-weight: bold;"/>
+                            <Label text="Especialidad:"/>
+                            <ComboBox fx:id="cmbEspecialidad" maxWidth="Infinity"/>
+                            <Label text="Modalidad:"/>
+                            <ComboBox fx:id="cmbModalidad" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Examen Clínico -->
+                        <VBox fx:id="panelExamen" spacing="8.0" HBox.hgrow="ALWAYS"
+                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                            <Label text="Examen Clínico" style="-fx-font-weight: bold;"/>
+                            <Label text="Categoría:"/>
+                            <ComboBox fx:id="cmbCategoriaExamen" maxWidth="Infinity"/>
+                            <CheckBox fx:id="chkRequiereAyuno" text="Requiere ayuno previo"/>
+                        </VBox>
+
+                        <!-- Procedimiento Ambulatorio -->
+                        <VBox fx:id="panelProcedimiento" spacing="8.0" HBox.hgrow="ALWAYS"
+                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                            <Label text="Procedimiento Ambulatorio" style="-fx-font-weight: bold;"/>
+                            <Label text="Complejidad:"/>
+                            <ComboBox fx:id="cmbComplejidad" maxWidth="Infinity"/>
+                            <Label text="Cantidad de Insumos (1-20):"/>
+                            <TextField fx:id="txtCantidadInsumos" promptText="Ej: 3"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- SECCIÓN 3: PACIENTE ASOCIADO (RF1) -->
+                    <Label text="3. Paciente Asociado"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+
+                    <HBox spacing="20.0">
+                        <RadioButton fx:id="rbPacienteExistente" text="Seleccionar paciente registrado"
+                                     toggleGroup="$grupoPaciente" selected="true"/>
+                        <RadioButton fx:id="rbNuevoPaciente" text="Registrar nuevo paciente"
+                                     toggleGroup="$grupoPaciente"/>
+                    </HBox>
+
+                    <ComboBox fx:id="cmbPacienteExistente" maxWidth="Infinity"
+                              promptText="Seleccione un paciente..."/>
+
+                    <GridPane fx:id="panelNuevoPaciente" hgap="12.0" vgap="10.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150.0" prefWidth="170.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="RUT Paciente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRutPaciente" promptText="Ej: 12345678-5"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Nombre Completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNombrePaciente" promptText="Nombre y apellidos"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTelefonoPaciente" promptText="Ej: 912345678"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Previsión de Salud:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbPrevisionPaciente" maxWidth="Infinity"
+                                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- Botones de acción -->
+    <bottom>
+        <HBox spacing="10.0" alignment="CENTER_RIGHT" style="-fx-background-color: #F2F4F4;">
+            <padding>
+                <Insets top="12.0" right="20.0" bottom="12.0" left="20.0"/>
+            </padding>
+            <Button text="Cancelar" onAction="#handleCancelar" prefWidth="110.0"/>
+            <Button fx:id="btnGuardar" text="Guardar Atención" onAction="#handleGuardar" prefWidth="150.0"
+                    style="-fx-background-color: #1E8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
