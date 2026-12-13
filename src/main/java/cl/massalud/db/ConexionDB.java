@@ -11,7 +11,7 @@ public final class ConexionDB {
     private static final String URL =
             "jdbc:mysql://localhost:3306/massalud_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Cambia por la contraseña de tu servidor MySQL local
+    private static final String PASSWORD = "MikaAcevedo958"; // Cambia por la contraseña de tu servidor MySQL local
 
     private ConexionDB() {
         // Evita instanciación directa; clase utilitaria de conexión

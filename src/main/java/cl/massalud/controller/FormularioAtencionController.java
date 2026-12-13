@@ -27,6 +27,7 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -34,6 +35,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.List;
 
 public class FormularioAtencionController {
@@ -42,6 +44,11 @@ public class FormularioAtencionController {
     private static final String TIPO_EXAMEN = "Examen Clínico";
     private static final String TIPO_PROCEDIMIENTO = "Procedimiento Ambulatorio";
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("H:mm");
+    private static final DateTimeFormatter FORMATO_FECHA_MOSTRAR = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+    private static final DateTimeFormatter FORMATO_FECHA_ENTRADA =
+            DateTimeFormatter.ofPattern("d/M/uuuu").withResolverStyle(ResolverStyle.STRICT);
+    private static final int ANIO_MINIMO = 2026;
+    private static final int ANIO_MAXIMO = 2027;
 
     @FXML private Label lblTitulo;
     @FXML private Button btnGuardar;
@@ -83,6 +90,7 @@ public class FormularioAtencionController {
     private AtencionMedica atencionEnEdicion;
     private AtencionMedica atencionGuardada;
     private boolean guardadoExitoso = false;
+    private String ultimoTextoFechaInvalido;
 
     @FXML
     public void initialize() {
@@ -95,6 +103,8 @@ public class FormularioAtencionController {
         cmbComplejidad.setItems(FXCollections.observableArrayList(NivelComplejidad.values()));
         cmbPrevisionPaciente.setItems(FXCollections.observableArrayList(PrevisionSalud.values()));
 
+        configurarDatePicker();
+
         // Valores iniciales por defecto
         cmbTipoAtencion.setValue(TIPO_CONSULTA);
         dpFecha.setValue(LocalDate.now());
@@ -106,6 +116,37 @@ public class FormularioAtencionController {
 
         actualizarCamposPorTipo(TIPO_CONSULTA);
         actualizarModoPaciente();
+    }
+
+    private void configurarDatePicker() {
+        dpFecha.setPromptText("dd/MM/yyyy");
+        dpFecha.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(LocalDate fecha) {
+                return (fecha == null) ? "" : FORMATO_FECHA_MOSTRAR.format(fecha);
+            }
+
+            @Override
+            public LocalDate fromString(String texto) {
+                if (texto == null || texto.trim().isEmpty()) {
+                    ultimoTextoFechaInvalido = null;
+                    return null;
+                }
+                LocalDate parsed = intentarParsearFecha(texto);
+                if (parsed == null) {
+                    ultimoTextoFechaInvalido = texto.trim();
+                    return null;
+                }
+                ultimoTextoFechaInvalido = null;
+                return parsed;
+            }
+        });
+
+        dpFecha.valueProperty().addListener((obs, anterior, nuevaFecha) -> {
+            if (nuevaFecha != null) {
+                ultimoTextoFechaInvalido = null;
+            }
+        });
     }
 
     public void setRepository(AgendaRepository repository) {
@@ -267,11 +308,7 @@ public class FormularioAtencionController {
             throw new ValidacionAtencionException("Debe seleccionar un tipo de atención.");
         }
 
-        LocalDate fecha = dpFecha.getValue();
-        if (fecha == null) {
-            throw new ValidacionAtencionException("Debe seleccionar una fecha válida.");
-        }
-
+        LocalDate fecha = parsearFecha();
         LocalTime hora = parsearHora(txtHora.getText());
         LocalDateTime fechaHora = LocalDateTime.of(fecha, hora);
         int duracionBase = parsearEntero(
@@ -302,6 +339,51 @@ public class FormularioAtencionController {
             );
             default -> throw new ValidacionAtencionException("Tipo de atención no reconocido.");
         };
+    }
+
+    private LocalDate parsearFecha() throws ValidacionAtencionException {
+        String textoEditor = dpFecha.getEditor().getText();
+        if (textoEditor != null && !textoEditor.trim().isEmpty()) {
+            LocalDate fecha = intentarParsearFecha(textoEditor);
+            if (fecha == null) {
+                ultimoTextoFechaInvalido = null;
+                dpFecha.setValue(null);
+                throw new ValidacionAtencionException(
+                        "Fecha inválida ('" + textoEditor.trim() + "'). Use el formato dd/MM/yyyy con un año entre "
+                                + ANIO_MINIMO + " y " + ANIO_MAXIMO + "."
+                );
+            }
+            ultimoTextoFechaInvalido = null;
+            dpFecha.setValue(fecha);
+            return fecha;
+        }
+
+        if (ultimoTextoFechaInvalido != null) {
+            String textoErroneo = ultimoTextoFechaInvalido;
+            ultimoTextoFechaInvalido = null;
+            throw new ValidacionAtencionException(
+                    "Fecha inválida ('" + textoErroneo + "'). Use el formato dd/MM/yyyy con un año entre "
+                            + ANIO_MINIMO + " y " + ANIO_MAXIMO + "."
+            );
+        }
+
+        throw new ValidacionAtencionException("La fecha de la atención es obligatoria (formato dd/MM/yyyy).");
+    }
+
+    private LocalDate intentarParsearFecha(String texto) {
+        String limpio = texto.trim().replace("-", "/");
+        if (!limpio.matches("^\\d{1,2}/\\d{1,2}/\\d{4}$")) {
+            return null;
+        }
+        try {
+            LocalDate fecha = LocalDate.parse(limpio, FORMATO_FECHA_ENTRADA);
+            if (fecha.getYear() < ANIO_MINIMO || fecha.getYear() > ANIO_MAXIMO) {
+                return null;
+            }
+            return fecha;
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     private LocalTime parsearHora(String textoHora) throws ValidacionAtencionException {

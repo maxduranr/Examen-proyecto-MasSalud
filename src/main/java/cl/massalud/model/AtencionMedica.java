@@ -10,6 +10,8 @@ import java.util.Objects;
 public abstract class AtencionMedica {
     private static final LocalTime HORA_APERTURA = LocalTime.of(8, 0);
     private static final LocalTime HORA_CIERRE = LocalTime.of(20, 0);
+    private static final int ANIO_MINIMO=2026;
+    private static final int ANIO_MAXIMO=2027;
 
     private final String codigoAtencion; // C5: Inmutable una vez registrado
     private LocalDateTime fechaHora;
@@ -89,6 +91,12 @@ public abstract class AtencionMedica {
     public void setFechaHora(LocalDateTime fechaHora) throws ValidacionAtencionException {
         if (fechaHora == null) {
             throw new ValidacionAtencionException("La fecha y hora de la atención son obligatorias.");
+        }
+        int anio = fechaHora.getYear();
+        if (anio < ANIO_MINIMO || anio > ANIO_MAXIMO) {
+            throw new ValidacionAtencionException(
+                    "El año de la fecha debe estar entre " + ANIO_MINIMO + " y " + ANIO_MAXIMO + "."
+            );
         }
         LocalTime hora = fechaHora.toLocalTime();
         if (hora.isBefore(HORA_APERTURA) || hora.isAfter(HORA_CIERRE)) {
