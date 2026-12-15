@@ -1,7 +1,7 @@
 package cl.massalud.model;
 
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.PrevisionSalud;
+import cl.massalud.model.enums.PrevisionSalud;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

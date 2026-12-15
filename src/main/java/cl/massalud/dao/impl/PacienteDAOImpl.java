@@ -3,7 +3,7 @@ package cl.massalud.dao.impl;
 import cl.massalud.dao.PacienteDAO;
 import cl.massalud.db.ConexionDB;
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.PrevisionSalud;
+import cl.massalud.model.enums.PrevisionSalud;
 import cl.massalud.model.Paciente;
 
 import java.sql.Connection;

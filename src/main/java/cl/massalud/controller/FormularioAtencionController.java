@@ -2,11 +2,11 @@ package cl.massalud.controller;
 
 import cl.massalud.exception.ReglaNegocioException;
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.CategoriaExamen;
-import cl.massalud.exception.enums.EspecialidadConsulta;
-import cl.massalud.exception.enums.ModalidadAtencion;
-import cl.massalud.exception.enums.NivelComplejidad;
-import cl.massalud.exception.enums.PrevisionSalud;
+import cl.massalud.model.enums.CategoriaExamen;
+import cl.massalud.model.enums.EspecialidadConsulta;
+import cl.massalud.model.enums.ModalidadAtencion;
+import cl.massalud.model.enums.NivelComplejidad;
+import cl.massalud.model.enums.PrevisionSalud;
 import cl.massalud.model.AtencionMedica;
 import cl.massalud.model.ConsultaMedica;
 import cl.massalud.model.ExamenClinico;

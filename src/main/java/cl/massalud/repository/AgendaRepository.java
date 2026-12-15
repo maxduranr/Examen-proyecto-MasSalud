@@ -4,7 +4,7 @@ import cl.massalud.dao.AtencionMedicaDAO;
 import cl.massalud.dao.PacienteDAO;
 import cl.massalud.exception.ReglaNegocioException;
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.EstadoAtencion;
+import cl.massalud.model.enums.EstadoAtencion;
 import cl.massalud.model.AtencionMedica;
 import cl.massalud.model.Paciente;
 

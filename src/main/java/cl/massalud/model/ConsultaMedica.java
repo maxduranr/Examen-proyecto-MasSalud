@@ -1,8 +1,8 @@
 package cl.massalud.model;
 
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.EspecialidadConsulta;
-import cl.massalud.exception.enums.ModalidadAtencion;
+import cl.massalud.model.enums.EspecialidadConsulta;
+import cl.massalud.model.enums.ModalidadAtencion;
 import java.time.LocalDateTime;
 
 public class ConsultaMedica extends AtencionMedica{

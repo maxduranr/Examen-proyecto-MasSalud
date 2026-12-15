@@ -2,7 +2,7 @@ package cl.massalud.model;
 
 import cl.massalud.exception.ReglaNegocioException;
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.EstadoAtencion;
+import cl.massalud.model.enums.EstadoAtencion;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Objects;

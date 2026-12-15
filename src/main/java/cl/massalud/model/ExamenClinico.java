@@ -1,7 +1,7 @@
 package cl.massalud.model;
 
 import cl.massalud.exception.ValidacionAtencionException;
-import cl.massalud.exception.enums.CategoriaExamen;
+import cl.massalud.model.enums.CategoriaExamen;
 import java.time.LocalDateTime;
 
 public class ExamenClinico extends AtencionMedica implements GestionableAgenda {
