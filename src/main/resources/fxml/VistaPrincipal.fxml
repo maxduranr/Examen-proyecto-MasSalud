@@ -14,18 +14,17 @@
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.massalud.controller.PrincipalController"
+            stylesheets="@../css/styles.css"
             prefWidth="1080.0" prefHeight="620.0">
 
     <!-- Barra superior -->
     <top>
-        <VBox spacing="10.0" style="-fx-background-color: #1B4F72;">
+        <VBox spacing="10.0" styleClass="header-panel">
             <padding>
                 <Insets top="16.0" right="20.0" bottom="16.0" left="20.0"/>
             </padding>
-            <Label text="Centro de Atención Médica MasSalud"
-                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
-            <Label text="Panel administrativo — Agenda diaria de atenciones médicas"
-                   style="-fx-text-fill: #D6EAF8; -fx-font-size: 13px;"/>
+            <Label text="Centro de Atención Médica MasSalud" styleClass="header-title"/>
+            <Label text="Panel administrativo — Agenda diaria de atenciones médicas" styleClass="header-subtitle"/>
         </VBox>
     </top>
 
@@ -43,14 +42,10 @@
                            promptText="Filtrar por código, RUT, paciente, profesional o estado..."
                            prefWidth="340.0"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button text="+ Nueva Atención" onAction="#handleNuevaAtencion"
-                        style="-fx-background-color: #1E8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                <Button text="Editar" onAction="#handleEditarAtencion"
-                        style="-fx-background-color: #D68910; -fx-text-fill: white;"/>
-                <Button text="Avanzar Estado" onAction="#handleAvanzarEstado"
-                        style="-fx-background-color: #2874A6; -fx-text-fill: white;"/>
-                <Button text="Eliminar" onAction="#handleEliminarAtencion"
-                        style="-fx-background-color: #B03A2E; -fx-text-fill: white;"/>
+                <Button text="+ Nueva Atención" onAction="#handleNuevaAtencion" styleClass="btn-success"/>
+                <Button text="Editar" onAction="#handleEditarAtencion" styleClass="btn-warning"/>
+                <Button text="Avanzar Estado" onAction="#handleAvanzarEstado" styleClass="btn-primary"/>
+                <Button text="Eliminar" onAction="#handleEliminarAtencion" styleClass="btn-danger"/>
                 <Button text="Actualizar" onAction="#handleRefrescar"/>
             </HBox>
 
@@ -75,7 +70,7 @@
 
     <!-- Barra inferior de estado -->
     <bottom>
-        <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-background-color: #F2F4F4;">
+        <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="footer-bar">
             <padding>
                 <Insets top="8.0" right="20.0" bottom="8.0" left="20.0"/>
             </padding>

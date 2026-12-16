@@ -20,6 +20,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.massalud.controller.FormularioAtencionController"
+            stylesheets="@../css/styles.css"
             prefWidth="700.0" prefHeight="650.0">
 
     <fx:define>
@@ -28,14 +29,14 @@
 
     <!-- Encabezado -->
     <top>
-        <VBox spacing="4.0" style="-fx-background-color: #1B4F72;">
+        <VBox spacing="4.0" styleClass="header-panel">
             <padding>
                 <Insets top="14.0" right="20.0" bottom="14.0" left="20.0"/>
             </padding>
             <Label fx:id="lblTitulo" text="Registrar Nueva Atención Médica"
-                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                   styleClass="header-title"/>
             <Label text="Complete los datos obligatorios de la atención y del paciente"
-                   style="-fx-text-fill: #D6EAF8; -fx-font-size: 12px;"/>
+                   styleClass="header-subtitle"/>
         </VBox>
     </top>
 
@@ -49,8 +50,7 @@
                     </padding>
 
                     <!-- SECCIÓN 1: DATOS GENERALES DE LA ATENCIÓN -->
-                    <Label text="1. Datos Generales de la Atención"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+                    <Label text="1. Datos Generales de la Atención" styleClass="section-title"/>
                     <GridPane hgap="12.0" vgap="10.0">
                         <columnConstraints>
                             <ColumnConstraints minWidth="150.0" prefWidth="170.0"/>
@@ -89,13 +89,12 @@
                     <Separator/>
 
                     <!-- SECCIÓN 2: DATOS ESPECÍFICOS POR TIPO (RF6) -->
-                    <Label text="2. Datos Propios según Tipo de Atención"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+                    <Label text="2. Datos Propios según Tipo de Atención" styleClass="section-title"/>
 
                     <HBox spacing="12.0">
                         <!-- Consulta Médica -->
                         <VBox fx:id="panelConsulta" spacing="8.0" HBox.hgrow="ALWAYS"
-                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                              styleClass="card-panel">
                             <Label text="Consulta Médica" style="-fx-font-weight: bold;"/>
                             <Label text="Especialidad:"/>
                             <ComboBox fx:id="cmbEspecialidad" maxWidth="Infinity"/>
@@ -105,7 +104,7 @@
 
                         <!-- Examen Clínico -->
                         <VBox fx:id="panelExamen" spacing="8.0" HBox.hgrow="ALWAYS"
-                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                              styleClass="card-panel">
                             <Label text="Examen Clínico" style="-fx-font-weight: bold;"/>
                             <Label text="Categoría:"/>
                             <ComboBox fx:id="cmbCategoriaExamen" maxWidth="Infinity"/>
@@ -114,7 +113,7 @@
 
                         <!-- Procedimiento Ambulatorio -->
                         <VBox fx:id="panelProcedimiento" spacing="8.0" HBox.hgrow="ALWAYS"
-                              style="-fx-border-color: #D5D8DC; -fx-border-radius: 6; -fx-padding: 10;">
+                              styleClass="card-panel">
                             <Label text="Procedimiento Ambulatorio" style="-fx-font-weight: bold;"/>
                             <Label text="Complejidad:"/>
                             <ComboBox fx:id="cmbComplejidad" maxWidth="Infinity"/>
@@ -126,8 +125,7 @@
                     <Separator/>
 
                     <!-- SECCIÓN 3: PACIENTE ASOCIADO (RF1) -->
-                    <Label text="3. Paciente Asociado"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+                    <Label text="3. Paciente Asociado" styleClass="section-title"/>
 
                     <HBox spacing="20.0">
                         <RadioButton fx:id="rbPacienteExistente" text="Seleccionar paciente registrado"
@@ -168,13 +166,13 @@
 
     <!-- Botones de acción -->
     <bottom>
-        <HBox spacing="10.0" alignment="CENTER_RIGHT" style="-fx-background-color: #F2F4F4;">
+        <HBox spacing="10.0" alignment="CENTER_RIGHT" styleClass="footer-bar">
             <padding>
                 <Insets top="12.0" right="20.0" bottom="12.0" left="20.0"/>
             </padding>
             <Button text="Cancelar" onAction="#handleCancelar" prefWidth="110.0"/>
-            <Button fx:id="btnGuardar" text="Guardar Atención" onAction="#handleGuardar" prefWidth="150.0"
-                    style="-fx-background-color: #1E8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnGuardar" text="Guardar Atención" onAction="#handleGuardar"
+                    prefWidth="150.0" styleClass="btn-success"/>
         </HBox>
     </bottom>
 </BorderPane>
